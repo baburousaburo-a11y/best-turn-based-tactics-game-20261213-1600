@@ -57,9 +57,10 @@ enemy danger zone over the board and plan around it.
 | H | Help |
 | M | Mute |
 
-Add `?seed=N` to the URL to replay the same battle luck. Screenshot poses:
-`?shot=battle`, `?shot=forecast`, `?shot=enemy`, `?shot=victory` (see
-`shots.json`).
+Add `?seed=N` to the URL to replay the same battle luck — the same seed with
+the same orders gives the same hits, crits and counters, which makes a loss
+replayable rather than a shrug. Screenshot poses: `?shot=battle`,
+`?shot=forecast`, `?shot=enemy`, `?shot=victory` (see `shots.json`).
 
 ## Running it
 
@@ -69,7 +70,8 @@ No build step. Serve the `game/` folder with any static server:
 node serve.ts          # then open http://localhost:8080
 ```
 
-Hand the entry in (copies `game/` + `screenshots/` and writes `dossier.json`):
+Hand the entry in (copies `game/` + `screenshots/` unchanged and writes
+`dossier.json`, the summary the judge reads, beside them):
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

@@ -16,7 +16,11 @@
 // this file to /output and writes /output/dossier.json, the summary the judge
 // reads, with the vendored make.fun library. The four screenshots (battle,
 // forecast, enemy, victory — the first is the cover) are real frames of the
-// game, posed deterministically via ?shot=...&seed=7 (see shots.json).
+// game, posed deterministically via ?shot=...&seed=7 (see shots.json). Hand-in
+// is deliberately boring: no transformation of the game files happens here, so
+// the dossier describes exactly the bytes a player would load in a browser,
+// and a refusal (below) means the copied tree breached a dossier cap rather
+// than that the game itself failed to run.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -37,11 +41,13 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
-// Dossier caps for this entry: the text budget shapes how much source the dossier
-// carries, and the rest refuse anything the scorer would refuse — more than four
-// screenshots, a screenshot over 256 KiB, or a game/ tree past its file, byte or
-// path-length limits. Ember Banner sits far inside all of them: ten small source
-// files, four JPEGs, no assets at all.
+// Dossier caps for this entry: the text budget (163840 bytes) shapes how much
+// source the dossier carries, and the rest refuse anything the scorer would
+// refuse — more than four screenshots, a screenshot over 256 KiB (262144
+// bytes), or a game/ tree past its file, byte or path-length limits. Ember
+// Banner sits far inside all of them: ten small source files, four JPEGs, no
+// assets at all, so these caps are guardrails against accidental bloat (a stray
+// asset dump or oversized screenshot) rather than limits the entry presses on.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
